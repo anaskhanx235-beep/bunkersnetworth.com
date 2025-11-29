@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Wealth Database</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌍 GLOBAL WEALTH DATABASE</h1>
+            <p>Billionaires • Millionaires • CEOs • Companies • Apps • Politicians</p>
+        </div>
+        
+        <div class="search-container">
+            <div class="search-icon">🔍</div>
+            <input type="text" class="search-box" placeholder="Search Elon Musk, Apple, TikTok, Modi...">
+        </div>
+        
+        <div class="results-container" id="results">
+            <!-- Results will appear here -->
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+// Complete World Wealth Database - All Categories
+const wealthData = [
+    // ======== BILLIONAIRES ========
+    {
+        type: "billionaire",
+        name: "Elon Musk",
+        netWorth: 220000000000,
+        currency: "USD",
+        source: "Tesla, SpaceX, X",
+        position: "CEO",
+        country: "United States"
+    },
+    {
+        type: "billionaire",
+        name: "Jeff Bezos",
+        netWorth: 175000000000,
+        currency: "USD",
+        source: "Amazon",
+        position: "Founder",
+        country: "United States"
+    },
+    {
+        type: "billionaire",
+        name: "Bernard Arnault",
+        netWorth: 190000000000,
+        currency: "USD",
+        source: "LVMH",
+        position: "CEO",
+        country: "France"
+    },
+    {
+        type: "billionaire",
+        name: "Bill Gates",
+        netWorth: 130000000000,
+        currency: "USD",
+        source: "Microsoft",
+        position: "Co-founder",
+        country: "United States"
+    },
+    {
+        type: "billionaire",
+        name: "Mark Zuckerberg",
+        netWorth: 125000000000,
+        currency: "USD",
+        source: "Meta",
+        position: "CEO",
+        country: "United States"
+    },
+    {
+        type: "billionaire",
+        name: "Mukesh Ambani",
+        netWorth: 104000000000,
+        currency: "USD",
+        source: "Reliance Industries",
+        position: "Chairman",
+        country: "India"
+    },
+    {
+        type: "billionaire",
+        name: "Gautam Adani",
+        netWorth: 84000000000,
+        currency: "USD",
+        source: "Adani Group",
+        position: "Chairman",
+        country: "India"
+    },
+    {
+        type: "billionaire",
+        name: "Larry Ellison",
+        netWorth: 138000000000,
+        currency: "USD",
+        source: "Oracle",
+        position: "CTO",
+        country: "United States"
+    },
+    {
+        type: "billionaire",
+        name: "Warren Buffett",
+        netWorth: 120000000000,
+        currency: "USD",
+        source: "Berkshire Hathaway",
+        position: "CEO",
+        country: "United States"
+    },
+    {
+        type: "billionaire",
+        name: "Larry Page",
+        netWorth: 114000000000,
+        currency: "USD",
+        source: "Google",
+        position: "Co-founder",
+        country: "United States"
+    },
+    {
+        type: "billionaire",
+        name: "Ratan Tata",
+        netWorth: 1000000000,
+        currency: "USD",
+        source: "Tata Group",
+        position: "Former Chairman",
+        country: "India"
+    },
+
+    // ======== MILLIONAIRES ========
+    {
+        type: "millionaire",
+        name: "Robert Kiyosaki",
+        netWorth: 100000000,
+        currency: "USD",
+        source: "Rich Dad Poor Dad",
+        position: "Author",
+        country: "United States"
+    },
+    {
+        type: "millionaire",
+        name: "Mark Cuban",
+        netWorth: 6500000000,
+        currency: "USD",
+        source: "Dallas Mavericks",
+        position: "Investor",
+        country: "United States"
+    },
+    {
+        type: "millionaire",
+        name: "Tony Robbins",
+        netWorth: 600000000,
+        currency: "USD",
+        source: "Self-help",
+        position: "Coach",
+        country: "United States"
+    },
+
+    // ======== COMPANIES ========
+    {
+        type: "company",
+        name: "Apple Inc.",
+        netWorth: 3000000000000,
+        currency: "USD",
+        source: "Technology",
+        position: "CEO: Tim Cook",
+        country: "United States"
+    },
+    {
+        type: "company",
+        name: "Microsoft",
+        netWorth: 2800000000000,
+        currency: "USD",
+        source: "Software",
+        position: "CEO: Satya Nadella",
+        country: "United States"
+    },
+    {
+        type: "company",
+        name: "Saudi Aramco",
+        netWorth: 2100000000000,
+        currency: "USD",
+        source: "Oil & Gas",
+        position: "CEO: Amin Nasser",
+        country: "Saudi Arabia"
+    },
+    {
+        type: "company",
+        name: "Amazon",
+        netWorth: 1600000000000,
+        currency: "USD",
+        source: "E-commerce",
+        position: "CEO: Andy Jassy",
+        country: "United States"
+    },
+    {
+        type: "company",
+        name: "Reliance Industries",
+        netWorth: 240000000000,
+        currency: "USD",
+        source: "Conglomerate",
+        position: "CEO: Mukesh Ambani",
+        country: "India"
+    },
+    {
+        type: "company",
+        name: "Tata Group",
+        netWorth: 180000000000,
+        currency: "USD",
+        source: "Conglomerate",
+        position: "Chairman: N. Chandrasekaran",
+        country: "India"
+    },
+    {
+        type: "company",
+        name: "Vertu Mobile",
+        netWorth: 50000000,
+        currency: "USD",
+        source: "Luxury Phones",
+        position: "CEO: Unknown",
+        country: "United Kingdom"
+    },
+
+    // ======== APPS & WEBSITES ========
+    {
+        type: "app",
+        name: "TikTok",
+        netWorth: 75000000000,
+        currency: "USD",
+        source: "Social Media",
+        position: "Parent: ByteDance",
+        country: "China"
+    },
+    {
+        type: "app",
+        name: "WhatsApp",
+        netWorth: 19000000000,
+        currency: "USD",
+        source: "Messaging",
+        position: "Parent: Meta",
+        country: "United States"
+    },
+    {
+        type: "app",
+        name: "Instagram",
+        netWorth: 150000000000,
+        currency: "USD",
+        source: "Social Media",
+        position: "Parent: Meta",
+        country: "United States"
+    },
+    {
+        type: "app",
+        name: "YouTube",
+        netWorth: 180000000000,
+        currency: "USD",
+        source: "Video Platform",
+        position: "Parent: Alphabet",
+        country: "United States"
+    },
+    {
+        type: "app",
+        name: "Facebook",
+        netWorth: 800000000000,
+        currency: "USD",
+        source: "Social Media",
+        position: "Parent: Meta",
+        country: "United States"
+    },
+    {
+        type: "app",
+        name: "Google Search",
+        netWorth: 1200000000000,
+        currency: "USD",
+        source: "Search Engine",
+        position: "Parent: Alphabet",
+        country: "United States"
+    },
+    {
+        type: "app",
+        name: "Twitter (X)",
+        netWorth: 41000000000,
+        currency: "USD",
+        source: "Social Media",
+        position: "Owner: Elon Musk",
+        country: "United States"
+    },
+
+    // ======== POLITICIANS ========
+    {
+        type: "politician",
+        name: "Narendra Modi",
+        netWorth: 35000000,
+        currency: "USD",
+        source: "Politics",
+        position: "Prime Minister of India",
+        country: "India"
+    },
+    {
+        type: "politician",
+        name: "Vladimir Putin",
+        netWorth: 100000000000,
+        currency: "USD",
+        source: "Politics",
+        position: "President of Russia",
+        country: "Russia"
+    },
+    {
+        type: "politician",
+        name: "Joe Biden",
+        netWorth: 9000000,
+        currency: "USD",
+        source: "Politics",
+        position: "President of USA",
+        country: "United States"
+    },
+    {
+        type: "politician",
+        name: "Imran Khan",
+        netWorth: 15000000,
+        currency: "USD",
+        source: "Politics",
+        position: "Former Prime Minister",
+        country: "Pakistan"
+    }
+];
+
+// Get DOM elements
+const searchBox = document.querySelector('.search-box');
+const resultsDiv = document.getElementById('results');
+
+// Format number with commas
+function formatNumber(num) {
+    if (num >= 1000000000) {
+        return '$' + (num / 1000000000).toFixed(1) + 'B';
+    } else if (num >= 1000000) {
+        return '$' + (num / 1000000).toFixed(1) + 'M';
+    } else if (num >= 1000) {
+        return '$' + (num / 1000).toFixed(1) + 'K';
+    }
+    return '$' + num.toString();
+}
+
+// Display results
+function displayResults(items) {
+    resultsDiv.innerHTML = '';
+
+    if (items.length === 0) {
+        resultsDiv.innerHTML = `
+            <div class="no-results">
+                <p>No results found</p>
+                <p style="margin-top: 10px; font-size: 12px;">Try: Elon Musk, Apple, TikTok, Modi, Ratan Tata</p>
+            </div>
+        `;
+        return;
+    }
+
+    items.forEach(item => {
+        const netWorthFormatted = formatNumber(item.netWorth);
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        let badgeClass = '';
+        let badgeText = '';
+
+        if (item.type === 'billionaire') {
+            badgeClass = 'billionaire';
+            badgeText = '💰 Billionaire';
+        } else if (item.type === 'millionaire') {
+            badgeClass = 'millionaire';
+            badgeText = '💵 Millionaire';
+        } else if (item.type === 'company') {
+            badgeClass = 'company';
+            badgeText = '🏢 Company';
+        } else if (item.type === 'app') {
+            badgeClass = 'app';
+            badgeText = '📱 App/Website';
+        } else if (item.type === 'politician') {
+            badgeClass = 'politician';
+            badgeText = '⚖️ Politician';
+        }
+
+        card.innerHTML = `
+            <div class="card-header">
+                <div class="name">${item.name}</div>
+                <span class="badge ${badgeClass}">${badgeText}</span>
+            </div>
+            <div class="net-worth">${netWorthFormatted}</div>
+            <div class="details">
+                <strong>Source:</strong> ${item.source}<br>
+                <strong>Position:</strong> ${item.position}<br>
+                <strong>Country:</strong> ${item.country}
+            </div>
+        `;
+
+        resultsDiv.appendChild(card);
+    });
+}
+
+// Search functionality
+searchBox.addEventListener('input', function(e) {
+    const searchTerm = e.target.value.toLowerCase();
+
+    if (searchTerm.length === 0) {
+        displayResults(wealthData);
+        return;
+    }
+
+    const filteredResults = wealthData.filter(item =>
+        item.name.toLowerCase().includes(searchTerm) ||
+        item.source.toLowerCase().includes(searchTerm) ||
+        item.position.toLowerCase().includes(searchTerm) ||
+        item.country.toLowerCase().includes(searchTerm) ||
+        item.type.toLowerCase().includes(searchTerm)
+    );
+
+    displayResults(filteredResults);
+});
+
+// Initial display - show all data
+displayResults(wealthData);
